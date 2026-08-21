@@ -1,0 +1,27 @@
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+    <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-excel/10 flex items-center justify-center text-excel text-xl">
+            <i class="fa-solid fa-box-archive"></i>
+        </div>
+        <h2 class="text-lg font-bold text-django">Arsip Penilaian</h2>
+    </div>
+    <p class="text-sm text-gray-600 mb-4">
+        Simpan salinan seluruh data penilaian untuk tahun ajaran
+        <strong class="text-django">{{ tahun_aktif|default:"-" }}</strong>.
+        Arsip dapat diunduh kapan saja dalam format Excel.
+    </p>
+    {% if tahun_aktif %}
+        <form id="archive-form" method="post" action="{% url 'core:archive' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold text-white bg-excel rounded-lg hover:bg-opacity-90 shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-box"></i> Arsipkan Sekarang
+            </button>
+        </form>
+    {% else %}
+        <div class="p-4 bg-red-50 border border-red-100 rounded-xl text-sm text-red-600 flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Tidak ada tahun ajaran aktif. Silakan aktifkan satu terlebih dahulu.
+        </div>
+    {% endif %}
+</div>

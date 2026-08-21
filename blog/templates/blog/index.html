@@ -1,0 +1,109 @@
+{% extends "blog.html" %}
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'blog/hero.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/slider.css' %}">
+{% endblock %}
+{% block content %}
+    <!-- HERO SECTION -->
+    <section id="hero"
+             class="relative bg-django-green text-white pt-20 pb-40 px-4 md:pt-32 md:pb-60 overflow-hidden">
+        {% if hero_slides %}
+            <div id="hero-slider" class="absolute inset-0 w-full h-full">
+                {% for slide in hero_slides %}
+                    <div class="hero-slide absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 opacity-0"
+                         style="background-image: url('{{ slide.url_gambar }}')"></div>
+                {% endfor %}
+            </div>
+            <button id="prev-slide"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="next-slide"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        {% endif %}
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="z-10 fade-element">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-5 drop-shadow-lg">
+                    {{ config.nama_aplikasi|default:"SmartSchool" }}
+                </h1>
+                <p class="text-lg text-gray-100 mb-10 max-w-lg drop-shadow-md">
+                    {{ config.deskripsi_aplikasi|default:"Platform manajemen penilaian dan raport sekolah." }}
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="{% url 'blog:program' %}"
+                       class="btn-custom grad-cta text-django-green font-extrabold py-3.5 px-8 rounded-full shadow-glow-python flex items-center gap-2 hover:scale-105">
+                        <i class="fa-solid fa-layer-group text-sm"></i> Lihat Program
+                    </a>
+                    <a href="{% url 'blog:search_student' %}"
+                       class="border-2 border-white py-3.5 px-8 rounded-full hover:bg-white hover:text-django-green transition flex items-center gap-2 group hover:scale-105">
+                        Cari Data Siswa <i class="fa-solid fa-search text-sm transform group-hover:scale-110 transition"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="relative hidden md:flex items-center justify-center fade-element delay-300">
+                <div class="absolute -top-16 -left-16 w-80 h-80 bg-python-blue rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse duration-[3s]">
+                </div>
+                <div class="absolute top-16 -right-16 w-80 h-80 bg-excel-green rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse duration-[5s] delay-1000">
+                </div>
+                <div class="relative z-10 text-center">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-full inline-flex mb-6 shadow-2xl border border-white/20">
+                        <img src="{% static 'blog/logo.png' %}"
+                             alt="Logo"
+                             class="w-20 h-20 object-contain">
+                    </div>
+                    <h2 class="text-3xl font-extrabold mb-2 drop-shadow-lg">{{ config.nama_aplikasi|default:"SmartSchool" }}</h2>
+                    <p class="text-sm text-gray-200 max-w-xs mx-auto leading-relaxed drop-shadow-md">Sistem Penilaian Terintegrasi</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden curve-container z-10">
+            <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="curve-svg">
+                <path d="M0.00,49.98 C150.00,150.00 349.20,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" class="curve-path">
+                </path>
+            </svg>
+        </div>
+    </section>
+    <!-- DETAILS / FEATURES -->
+    <section id="details" class="py-20 px-4 bg-gray-50">
+        <div class="container mx-auto text-center fade-element">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-django-green mb-5">Program Unggulan {{ config.nama_aplikasi|default:"SmartSchool" }}</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10">
+                {{ config.deskripsi_aplikasi|default:"Kurikulum kami disusun oleh praktisi industri untuk memastikan Anda menguasai skill paling dicari saat ini." }}
+            </p>
+            <a href="{% url 'blog:program' %}"
+               class="inline-flex items-center gap-2 btn-custom grad-python-blue text-white font-bold py-3.5 px-8 rounded-full shadow-glow-python hover:scale-105 transition-all">
+                <i class="fa-solid fa-layer-group"></i> Lihat Semua Program
+            </a>
+        </div>
+    </section>
+    <!-- CARI DATA SISWA -->
+    <section id="search-student"
+             class="py-20 px-4 bg-white border-t border-gray-200">
+        <div class="container mx-auto max-w-4xl text-center fade-element">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-django-green mb-5">Cari Data Akademik Siswa</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10">Masukkan NISN atau nama lengkap siswa untuk melihat riwayat nilai dan mengunduh rapor.</p>
+            <form method="get"
+                  action="{% url 'blog:search_student' %}"
+                  class="relative max-w-2xl mx-auto mb-6 group">
+                <input type="text"
+                       name="q"
+                       placeholder="Masukkan NISN atau nama lengkap..."
+                       minlength="2"
+                       class="w-full py-4 pl-6 pr-16 rounded-full text-lg shadow-md border-2 border-transparent focus:outline-none focus:border-python-blue focus:shadow-glow-python transition-all text-gray-700 bg-white">
+                <button type="submit"
+                        class="absolute right-2 top-2 bottom-2 w-12 bg-python-blue text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </form>
+            <p class="text-sm text-gray-500">Pencarian tersedia untuk siswa aktif maupun alumni</p>
+        </div>
+    </section>
+{% endblock %}
+{% block extra_js %}
+    {% if hero_slides %}
+        <script src="{% static 'blog/slider.js' %}"></script>
+    {% endif %}
+{% endblock %}

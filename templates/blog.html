@@ -1,0 +1,74 @@
+{% load static %}
+{% load solo_tags %}
+{% get_solo 'core.BaseConfig' as config %}
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+              content="{% block meta_description %}{{ config.deskripsi_aplikasi|default:'Platform Pendidikan Terbaik' }}{% endblock %}">
+        <meta name="author"
+              content="{{ config.nama_developer|default:'SmartSchool' }}">
+        <meta name="robots" content="index, follow">
+        <!-- Open Graph -->
+        <meta property="og:title"
+              content="{% block og_title %}{{ config.nama_aplikasi|default:'SmartSchool' }}{% endblock %}">
+        <meta property="og:description"
+              content="{% block og_description %}{{ config.deskripsi_aplikasi|default:'Platform Pendidikan Terbaik' }}{% endblock %}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ request.build_absolute_uri }}">
+        <meta property="og:image"
+              content="{% block og_image %}{{ request.build_absolute_uri }}{% static 'blog/logo.png' %}{% endblock %}">
+        <meta property="og:site_name"
+              content="{{ config.nama_aplikasi|default:'SmartSchool' }}">
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title"
+              content="{% block twitter_title %}{{ config.nama_aplikasi|default:'SmartSchool' }}{% endblock %}">
+        <meta name="twitter:description"
+              content="{% block twitter_description %}{{ config.deskripsi_aplikasi|default:'Platform Pendidikan Terbaik' }}{% endblock %}">
+        <meta name="twitter:image"
+              content="{% block twitter_image %}{{ request.build_absolute_uri }}{% static 'blog/logo.png' %}{% endblock %}">
+        <title>{% block title %}{{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}</title>
+        <link rel="shortcut icon"
+              href="{% static 'favicon/icon.ico' %}"
+              type="image/x-icon">
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'django-green': '#0C4B33',
+                        'excel-green': '#1D6F42',
+                        'python-blue': '#306998',
+                        'python-yellow': '#FFD43B',
+                        'accent-orange': '#FF8C00'
+                    },
+                    boxShadow: {
+                        'custom-lg': '0 10px 30px -10px rgba(0, 0, 0, 0.3)',
+                        'custom-xl': '0 20px 60px -20px rgba(0, 0, 0, 0.4)',
+                        'glow-python': '0 0 15px rgba(48, 105, 152, 0.6)',
+                        'glow-django': '0 0 15px rgba(12, 75, 51, 0.6)',
+                    }
+                }
+            }
+        }
+        </script>
+        <link rel="stylesheet" href="{% static 'blog/blog.css' %}">
+        {% block extra_meta %}{% endblock %}
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+        {% include "blog/navbar.html" %}
+        <main class="flex-grow">
+            {% block content %}{% endblock %}
+        </main>
+        {% include "blog/footer.html" %}
+        <script src="{% static 'blog/blog.js' %}"></script>
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>

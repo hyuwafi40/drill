@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Pengetahuan | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% if is_empty %}
+        {% include "core/fallback.html" %}
+    {% else %}
+        {% include "core/pengetahuan/hero.html" %}
+        {% include "core/pengetahuan/summary.html" %}
+        {% include "core/pengetahuan/control.html" %}
+        {% include "core/pengetahuan/table.html" %}
+    {% endif %}
+{% endblock %}
+{% block modal %}
+    {% include "core/pengetahuan/description.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script id="pengetahuan-data" type="application/json">{{ data_json|safe }}</script>
+    <script id="deskripsi-data" type="application/json">{{ deskripsi_json|safe }}</script>
+    <script>window.mapelId = "{{ mapel_terpilih.id }}";</script>
+    <script src="{% static 'core/pengetahuan.js' %}"></script>
+{% endblock %}

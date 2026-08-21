@@ -1,0 +1,348 @@
+{% load solo_tags %}
+{% get_solo 'core.BaseConfig' as config %}
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Rapor {{ data.student.nama_lengkap }}</title>
+        <style>
+        @page {
+            size: A4;
+            margin: 1.5cm 1cm 1.5cm 1cm;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10pt;
+            color: #333333;
+            line-height: 1.3;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            padding: 0;
+            margin: 0;
+            vertical-align: top;
+        }
+        .header-container {
+            margin-bottom: 25px;
+            border-bottom: 4px solid #008080; 
+            padding-bottom: 15px;
+        }
+        .school-name {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #008080;
+            margin-bottom: 3px;
+        }
+        .report-title {
+            font-size: 12pt;
+            letter-spacing: 2px;
+            color: #666666;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .profile-section {
+            margin-bottom: 25px;
+        }
+        .student-name {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .student-nisn {
+            font-size: 11pt;
+            color: #7F8C8D;
+        }
+        .photo-box {
+            text-align: right;
+            padding-right: 10px;
+        }
+        .photo-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 10px; 
+            border: 4px solid #008080; 
+        }
+        .photo-fallback {
+            width: 85px;
+            height: 85px;
+            background-color: #008080;
+            color: #FFFFFF;
+            font-size: 28pt;
+            font-weight: bold;
+            text-align: center;
+            line-height: 85px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .info-cards-table {
+            margin-bottom: 30px;
+        }
+        .info-card-cell {
+            width: 33.33%;
+            padding: 0 8px;
+        }
+        .info-card-content {
+            background-color: #F0FBFB; 
+            border: 1px solid #B2E0E0;
+            border-radius: 8px;
+            padding: 12px;
+            height: 50px; 
+        }
+        .info-label {
+            font-size: 8pt;
+            color: #006666;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 11pt;
+            color: #2C3E50;
+            font-weight: bold;
+            display: block;
+        }
+        .timeline-container {
+            margin-bottom: 15px;
+        }
+        .academic-year-banner {
+            background-color: #008080;
+            color: #FFFFFF;
+            font-size: 12pt;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .main-report-table {
+            border: 1px solid #CCCCCC;
+            margin-bottom: 20px;
+        }
+        .main-report-table th {
+            background-color: #E6F2F2;
+            color: #006666;
+            font-size: 9pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 8px 5px;
+            border: 1px solid #CCCCCC;
+            text-align: center;
+        }
+        .main-report-table td {
+            font-size: 10pt;
+            padding: 8px 5px;
+            border: 1px solid #CCCCCC;
+            color: #333333;
+            vertical-align: middle;
+        }
+        .subject-column {
+            text-align: left;
+            font-weight: bold;
+            color: #2C3E50;
+            padding-left: 10px;
+        }
+        .score-column {
+            text-align: center;
+            width: 35px;
+        }
+        .average-column {
+            text-align: center;
+            font-weight: bold;
+            background-color: #F8FEFE;
+            width: 45px;
+        }
+        .test-column {
+            text-align: center;
+            width: 50px;
+        }
+        .final-score-column {
+            text-align: center;
+            font-weight: bold;
+            background-color: #FFFAF0; 
+            color: #C0392B; 
+            font-size: 12pt;
+            width: 60px;
+        }
+        .legend-table {
+            margin-top: 10px;
+            margin-bottom: 30px;
+            background-color: #F9F9F9;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        .legend-title {
+            font-size: 9pt;
+            font-weight: bold;
+            color: #555555;
+            margin-bottom: 5px;
+            text-decoration: underline;
+        }
+        .legend-item {
+            font-size: 8pt;
+            color: #666666;
+            padding-right: 15px;
+        }
+        .no-data-box {
+            text-align: center;
+            color: #7F8C8D;
+            font-style: italic;
+            padding: 40px;
+            border: 2px dashed #B2E0E0;
+            background-color: #F0FBFB;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="header-container">
+            <table>
+                <tr>
+                    <td width="60%">
+                        <div class="school-name">{{ config.nama_aplikasi|default:"SmartSchool Academy" }}</div>
+                        <div class="report-title">Laporan Pencapaian Kompetensi Siswa</div>
+                    </td>
+                    <td width="40%"
+                        style="text-align: right;
+                               vertical-align: bottom;
+                               color: #7F8C8D;
+                               font-size: 9pt">Dicetak pada: {% now "d F Y" %}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="profile-section">
+            <table>
+                <tr>
+                    <td width="75%">
+                        <div class="student-name">{{ data.student.nama_lengkap }}</div>
+                        <div class="student-nisn">NISN: <strong>{{ data.student.nisn }}</strong> | ID Siswa: {{ data.student.id|default:"-" }}</div>
+                    </td>
+                    <td width="25%" class="photo-box">
+                        {% if foto_abs %}
+                            <img src="{{ foto_abs }}" alt="Foto Siswa" class="photo-img">
+                        {% else %}
+                            <div class="photo-fallback">{{ data.student.nama_lengkap|slice:":1"|upper }}</div>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="info-cards-table">
+            <table>
+                <tr>
+                    <td class="info-card-cell" style="padding-left: 0;">
+                        <div class="info-card-content">
+                            <span class="info-label">Kelas Utama</span>
+                            <span class="info-value">{{ data.student.mainkelas }}</span>
+                        </div>
+                    </td>
+                    <td class="info-card-cell">
+                        <div class="info-card-content">
+                            <span class="info-label">Sub Kelas</span>
+                            <span class="info-value">{{ data.student.subkelas }}</span>
+                        </div>
+                    </td>
+                    <td class="info-card-cell" style="padding-right: 0;">
+                        <div class="info-card-content">
+                            <span class="info-label">Jenis Kelamin</span>
+                            <span class="info-value">{{ data.student.gender }}</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        {% if data.timeline %}
+            {% regroup data.timeline by tahun_ajaran as tahun_list %}
+            {% for tahun in tahun_list %}
+                <div class="timeline-container">
+                    <div class="academic-year-banner">Tahun Ajaran: {{ tahun.grouper }}</div>
+                    <table class="main-report-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="subject-column" style="text-align: center;">Mata Pelajaran</th>
+                                <th colspan="6">Pengetahuan (P)</th>
+                                <th colspan="4">Keterampilan (K)</th>
+                                <th colspan="2">Tes</th>
+                                <th rowspan="2" class="final-score-column">
+                                    Nilai
+                                    <br>
+                                    Akhir
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="score-column">P1</th>
+                                <th class="score-column">P2</th>
+                                <th class="score-column">P3</th>
+                                <th class="score-column">P4</th>
+                                <th class="score-column">P5</th>
+                                <th class="average-column">Rata</th>
+                                <th class="score-column">K1</th>
+                                <th class="score-column">K2</th>
+                                <th class="score-column">K3</th>
+                                <th class="average-column">Rata</th>
+                                <th class="test-column">Mid</th>
+                                <th class="test-column">Final</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in tahun.list %}
+                                <tr>
+                                    <td class="subject-column">{{ item.mapel_nama }}</td>
+                                    <td class="score-column">{{ item.pengetahuan.detail.P1.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.pengetahuan.detail.P2.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.pengetahuan.detail.P3.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.pengetahuan.detail.P4.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.pengetahuan.detail.P5.score|default:"-" }}</td>
+                                    <td class="average-column">{{ item.pengetahuan.rata_rata|default:"0" }}</td>
+                                    <td class="score-column">{{ item.keterampilan.detail.K1.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.keterampilan.detail.K2.score|default:"-" }}</td>
+                                    <td class="score-column">{{ item.keterampilan.detail.K3.score|default:"-" }}</td>
+                                    <td class="average-column">{{ item.keterampilan.rata_rata|default:"0" }}</td>
+                                    <td class="test-column">{{ item.midtest|default:"-" }}</td>
+                                    <td class="test-column">{{ item.finaltest|default:"-" }}</td>
+                                    <td class="final-score-column">{{ item.nilai_akhir|default:"0" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="legend-table" style="padding-top: 12px; padding-bottom: 12px;">
+                        <div class="legend-title" style="text-decoration: none;">Keterangan Komponen Nilai:</div>
+                        <table>
+                            <tr>
+                                <td class="legend-item"
+                                    style="padding-top: 2px;
+                                           padding-bottom: 2px;
+                                           padding-left:2px"><strong>P1-P5:</strong> Nilai Harian/Tugas Pengetahuan (1-5)</td>
+                                <td class="legend-item"
+                                    style="padding-top: 2px;
+                                           padding-bottom: 2px;
+                                           padding-left:2px"><strong>K1-K3:</strong> Nilai Praktik/Proyek Keterampilan (1-3)</td>
+                            </tr>
+                            <tr>
+                                <td class="legend-item"
+                                    style="padding-top: 2px;
+                                           padding-bottom: 2px;
+                                           padding-left:2px"><strong>Mid:</strong> Nilai Ujian Tengah Semester</td>
+                                <td class="legend-item"
+                                    style="padding-top: 2px;
+                                           padding-bottom: 2px;
+                                           padding-left:2px"><strong>Final:</strong> Nilai Ujian Akhir Semester</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data-box">
+                <span style="font-size: 32pt; display: block; margin-bottom: 10px;">&#8505;</span>
+                Belum ada data riwayat akademik atau penilaian yang tersedia untuk siswa ini.
+            </div>
+        {% endif %}
+    </body>
+</html>

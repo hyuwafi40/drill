@@ -1,0 +1,24 @@
+<div class="mb-6 animate-fade-in">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h1 class="text-2xl font-bold text-django">Dashboard</h1>
+        {% if tahun_aktif %}
+            <span class="inline-flex items-center gap-2 px-3 py-1 bg-excel/10 text-excel text-sm font-semibold rounded-full">
+                <i class="fa-solid fa-calendar-check"></i> {{ tahun_aktif }}
+            </span>
+        {% else %}
+            <span class="inline-flex items-center gap-2 px-3 py-1 bg-red-50 text-red-500 text-sm font-semibold rounded-full">
+                <i class="fa-solid fa-circle-exclamation"></i> Tidak ada tahun aktif
+            </span>
+        {% endif %}
+    </div>
+    <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            <li>
+                <a href="{% url 'core:index' %}"
+                   class="hover:text-pythonB transition-colors"><i class="fa-solid fa-house"></i></a>
+            </li>
+            <li><span class="mx-1">/</span></li>
+            <li class="font-medium text-django" aria-current="page">Dashboard</li>
+        </ol>
+    </nav>
+</div>

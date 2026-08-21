@@ -1,0 +1,78 @@
+{% extends "blog.html" %}
+{% load static %}
+{% block title %}Program - {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    <div class="container mx-auto px-4 py-16 max-w-6xl">
+        <div class="text-center mb-14 fade-element">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-django-green mb-4">Program Layanan</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Akses cepat seluruh layanan akademik publik. Pilih menu di bawah untuk melihat data siswa dan nilai.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1: Cari Siswa -->
+            <a href="{% url 'blog:search_student' %}"
+               class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 fade-element delay-100">
+                <div class="h-2 grad-python-blue"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 rounded-xl bg-python-blue/10 flex items-center justify-center text-python-blue text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-search"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-django-green mb-2">Cari Data Siswa</h3>
+                    <p class="text-gray-600 text-sm mb-4">Temukan riwayat akademik dan unduh rapor siswa berdasarkan NISN atau nama.</p>
+                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-python-blue group-hover:gap-2 transition-all">Akses <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                </div>
+            </a>
+            <!-- Card 2: Pengetahuan -->
+            <a href="{% url 'blog:pengetahuan' %}"
+               class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 fade-element delay-200">
+                <div class="h-2 grad-excel-green"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 rounded-xl bg-excel-green/10 flex items-center justify-center text-excel-green text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-django-green mb-2">Nilai Pengetahuan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lihat skor P1‑P5 per mata pelajaran dan kelas untuk tahun ajaran aktif.</p>
+                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-excel-green group-hover:gap-2 transition-all">Akses <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                </div>
+            </a>
+            <!-- Card 3: Keterampilan -->
+            <a href="{% url 'blog:keterampilan' %}"
+               class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 fade-element delay-300">
+                <div class="h-2 grad-django-green"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 rounded-xl bg-django-green/10 flex items-center justify-center text-django-green text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hands"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-django-green mb-2">Nilai Keterampilan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lihat skor K1‑K3 per mata pelajaran dan kelas untuk tahun ajaran aktif.</p>
+                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-django-green group-hover:gap-2 transition-all">Akses <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                </div>
+            </a>
+            <!-- Card 4: Midtest -->
+            <a href="{% url 'blog:midtest' %}"
+               class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 fade-element delay-100">
+                <div class="h-2 bg-python-yellow"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 rounded-xl bg-python-yellow/20 flex items-center justify-center text-yellow-700 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-django-green mb-2">Nilai Midtest</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lihat hasil ujian tengah semester per mata pelajaran dan kelas.</p>
+                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-yellow-700 group-hover:gap-2 transition-all">Akses <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                </div>
+            </a>
+            <!-- Card 5: Finaltest -->
+            <a href="{% url 'blog:finaltest' %}"
+               class="group bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 fade-element delay-200">
+                <div class="h-2 bg-red-500"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-red-500 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-django-green mb-2">Nilai Finaltest</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lihat hasil ujian akhir semester per mata pelajaran dan kelas.</p>
+                    <span class="inline-flex items-center gap-1 text-sm font-semibold text-red-500 group-hover:gap-2 transition-all">Akses <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+{% endblock %}

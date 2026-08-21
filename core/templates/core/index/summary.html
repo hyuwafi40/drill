@@ -1,0 +1,61 @@
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8"
+         aria-label="Ringkasan data">
+    <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow overlap-item animate-slide-up delay-100"
+             aria-label="Total siswa">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Siswa</p>
+                <h3 class="text-3xl font-bold text-django mt-2">{{ total_students }}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-pythonB/10 flex items-center justify-center text-pythonB text-xl">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-4 font-medium">Total siswa terdaftar</p>
+    </article>
+    <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow overlap-item animate-slide-up delay-200"
+             aria-label="Total mata pelajaran">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Mata Pelajaran</p>
+                <h3 class="text-3xl font-bold text-django mt-2">{{ total_mapel }}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-django/10 flex items-center justify-center text-django text-xl">
+                <i class="fa-solid fa-book"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-4 font-medium">Mata pelajaran tersedia</p>
+    </article>
+    <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow overlap-item animate-slide-up delay-300"
+             aria-label="Total tahun ajaran">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Tahun Ajaran</p>
+                <h3 class="text-3xl font-bold text-django mt-2">{{ total_tahun_ajaran }}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-excel/10 flex items-center justify-center text-excel text-xl">
+                <i class="fa-solid fa-calendar-alt"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-4 font-medium">
+            {% if active_tahun_ajaran %}
+                Aktif: {{ active_tahun_ajaran }}
+            {% else %}
+                Tidak ada tahun aktif
+            {% endif %}
+        </p>
+    </article>
+    <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow overlap-item animate-slide-up delay-400"
+             aria-label="Total raport">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Raport Terbit</p>
+                <h3 class="text-3xl font-bold text-django mt-2">{{ total_raport }}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-pythonY/20 flex items-center justify-center text-yellow-600 text-xl">
+                <i class="fa-solid fa-file-invoice"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-4 font-medium">Pada tahun aktif</p>
+    </article>
+</section>

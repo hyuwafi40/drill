@@ -1,0 +1,42 @@
+<div id="modal-detail"
+     class="fixed inset-0 bg-django/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="flex items-center justify-center min-h-screen px-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md transform scale-95 opacity-0 transition-all duration-300 overflow-hidden">
+            <div class="bg-pythonB p-4 flex justify-between items-center text-white">
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-circle-info mr-2"></i> Detail Arsip</h3>
+                <button id="btn-close-detail" class="hover:text-pythonY transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="space-y-3 mb-6">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Tahun Ajaran</span>
+                        <span id="detail-tahun" class="font-semibold text-django">-</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Semester</span>
+                        <span id="detail-semester" class="font-semibold text-django">-</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Total Siswa</span>
+                        <span id="detail-siswa" class="font-semibold text-django">-</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Total Mainkelas</span>
+                        <span id="detail-mainkelas" class="font-semibold text-django">-</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Total Subkelas</span>
+                        <span id="detail-subkelas" class="font-semibold text-django">-</span>
+                    </div>
+                </div>
+                <a id="btn-download-detail"
+                   href="#"
+                   class="w-full px-4 py-2.5 text-sm font-semibold text-white bg-excel rounded-lg hover:bg-opacity-90 shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> Unduh Excel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

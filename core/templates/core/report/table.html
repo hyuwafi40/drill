@@ -1,0 +1,63 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden animate-slide-up delay-200">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm whitespace-nowrap">
+            <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-y border-gray-100">
+                <tr>
+                    <th class="px-4 py-4 font-semibold">No</th>
+                    <th class="px-4 py-4 font-semibold">Sub Kelas</th>
+                    <th class="px-4 py-4 font-semibold">NISN</th>
+                    <th class="px-4 py-4 font-semibold">Nama</th>
+                    <th class="px-4 py-4 font-semibold">Gender</th>
+                    <th class="px-4 py-4 font-semibold">Pengetahuan</th>
+                    <th class="px-4 py-4 font-semibold">Keterampilan</th>
+                    <th class="px-4 py-4 font-semibold">PTS</th>
+                    <th class="px-4 py-4 font-semibold">PAS</th>
+                    <th class="px-4 py-4 font-semibold">Nilai Akhir</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for raport in page_obj %}
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                        <td class="px-4 py-2">{{ forloop.counter0|add:page_obj.start_index }}</td>
+                        <td class="px-4 py-2">{{ raport.student.subkelas }}</td>
+                        <td class="px-4 py-2">{{ raport.student.nisn }}</td>
+                        <td class="px-4 py-2">{{ raport.student.nama_lengkap }}</td>
+                        <td class="px-4 py-2">{{ raport.student.get_gender_display }}</td>
+                        <td class="px-4 py-2">{{ raport.pengetahuan_score }}</td>
+                        <td class="px-4 py-2">{{ raport.keterampilan_score }}</td>
+                        <td class="px-4 py-2">{{ raport.midtest_score }}</td>
+                        <td class="px-4 py-2">{{ raport.finaltest_score }}</td>
+                        <td class="px-4 py-2 font-bold text-django">{{ raport.score }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center py-8 text-gray-500">Tidak ada data raport yang sesuai.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+        <div class="flex items-center justify-between border-t border-gray-100 px-6 py-4">
+            <span class="text-xs text-gray-500">Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</span>
+            <div class="flex gap-1">
+                {% if page_obj.has_previous %}
+                    <a href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}"
+                       class="px-3 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">Prev</a>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <span class="px-3 py-1.5 text-xs font-bold text-white bg-pythonB rounded-lg shadow-sm">{{ num }}</span>
+                    {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+                        <a href="?{{ request.GET.urlencode }}&page={{ num }}"
+                           class="px-3 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <a href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}"
+                       class="px-3 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">Next</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</div>

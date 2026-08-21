@@ -1,0 +1,13 @@
+.curve-container {
+    height: 100px;
+}
+
+.curve-svg {
+    height: 100%;
+    width: 100%;
+}
+
+.curve-path {
+    stroke: none;
+    fill: #f9fafb;
+}

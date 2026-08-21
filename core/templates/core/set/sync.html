@@ -1,0 +1,27 @@
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+    <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-pythonB/10 flex items-center justify-center text-pythonB text-xl">
+            <i class="fa-solid fa-rotate"></i>
+        </div>
+        <h2 class="text-lg font-bold text-django">Sinkronisasi Penilaian</h2>
+    </div>
+    <p class="text-sm text-gray-600 mb-4">
+        Isi seluruh komponen penilaian (Pengetahuan, Keterampilan, Midtest, Finaltest) untuk
+        tahun ajaran <strong class="text-django">{{ tahun_aktif|default:"-" }}</strong>
+        dengan nilai default 0 dan deskripsi "belum di isi". Data yang sudah ada tidak akan dibuat ulang.
+    </p>
+    {% if tahun_aktif %}
+        <form id="sync-form" method="post" action="{% url 'core:set' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold text-white bg-pythonB rounded-lg hover:bg-opacity-90 shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> Mulai Sinkronisasi
+            </button>
+        </form>
+    {% else %}
+        <div class="p-4 bg-red-50 border border-red-100 rounded-xl text-sm text-red-600 flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Tidak ada tahun ajaran aktif. Silakan aktifkan satu tahun ajaran terlebih dahulu.
+        </div>
+    {% endif %}
+</div>

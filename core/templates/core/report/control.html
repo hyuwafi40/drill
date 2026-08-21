@@ -1,0 +1,62 @@
+<form method="get"
+      class="flex flex-col sm:flex-row gap-4 mb-6 animate-slide-up delay-100 items-end">
+    <div class="w-full sm:w-48">
+        <label for="tahun_ajaran"
+               class="block text-xs font-semibold text-gray-600 mb-1">Tahun Ajaran</label>
+        <select id="tahun_ajaran"
+                name="tahun_ajaran"
+                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-pythonB/50 transition-all"
+                onchange="this.form.submit()">
+            <option value="">Semua</option>
+            {% for t in tahun_list %}
+                <option value="{{ t.id }}"
+                        {% if t.id|stringformat:"s" == selected_tahun_ajaran %}selected{% endif %}>{{ t.tahun_mulai }}/{{ t.tahun_selesai }} {{ t.semester }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="w-full sm:w-48">
+        <label for="mapel" class="block text-xs font-semibold text-gray-600 mb-1">Mata Pelajaran</label>
+        <select id="mapel"
+                name="mapel"
+                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-pythonB/50 transition-all"
+                onchange="this.form.submit()">
+            <option value="">Semua</option>
+            {% for m in mapel_list %}
+                <option value="{{ m.id }}"
+                        {% if m.id|stringformat:"s" == selected_mapel %}selected{% endif %}>{{ m.nama }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="w-full sm:w-48">
+        <label for="mainkelas"
+               class="block text-xs font-semibold text-gray-600 mb-1">Main Kelas</label>
+        <select id="mainkelas"
+                name="mainkelas"
+                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-pythonB/50 transition-all"
+                onchange="this.form.submit()">
+            <option value="">Semua</option>
+            {% for mk in mainkelas_list %}
+                <option value="{{ mk }}" {% if mk == selected_mainkelas %}selected{% endif %}>{{ mk }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="w-full sm:w-48">
+        <label for="subkelas" class="block text-xs font-semibold text-gray-600 mb-1">Sub Kelas</label>
+        <select id="subkelas"
+                name="subkelas"
+                class="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-pythonB/50 transition-all"
+                onchange="this.form.submit()">
+            <option value="">Semua</option>
+            {% for sk in subkelas_list %}
+                <option value="{{ sk }}" {% if sk == selected_subkelas %}selected{% endif %}>{{ sk }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="flex gap-2 self-end sm:self-auto">
+        <button type="submit"
+                formaction="{% url 'core:report_export' %}"
+                class="px-4 py-2 text-sm font-semibold text-white bg-excel rounded-lg hover:bg-opacity-90 shadow-sm transition-all flex items-center gap-2">
+            <i class="fa-solid fa-download"></i> Download Excel
+        </button>
+    </div>
+</form>

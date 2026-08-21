@@ -1,0 +1,29 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden animate-slide-up delay-200">
+    <div class="p-4 border-b border-gray-100">
+        <h2 class="text-lg font-bold text-django">Riwayat Arsip</h2>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm whitespace-nowrap">
+            <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-y border-gray-100">
+                <tr>
+                    <th class="px-6 py-4 font-semibold">No</th>
+                    <th class="px-6 py-4 font-semibold">Tanggal Terakhir</th>
+                    <th class="px-6 py-4 font-semibold">Tahun Ajaran</th>
+                    <th class="px-6 py-4 font-semibold">Semester</th>
+                    <th class="px-6 py-4 font-semibold">Total Siswa</th>
+                    <th class="px-6 py-4 font-semibold text-right">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="archive-table-body" class="divide-y divide-gray-100">
+                <tr>
+                    <td colspan="6" class="text-center py-8 text-gray-500">Memuat data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div id="archive-pagination"
+         class="flex items-center justify-between border-t border-gray-100 px-6 py-4">
+        <span id="archive-page-info" class="text-xs text-gray-500"></span>
+        <div class="flex gap-1" id="archive-page-buttons"></div>
+    </div>
+</div>

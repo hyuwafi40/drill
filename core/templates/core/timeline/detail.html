@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Detail {{ data.student.nama_lengkap }} | Timeline{% endblock %}
+{% block content %}
+    <div class="animate-fade-in">
+        <!-- Section 1: Hero -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div class="flex items-center gap-4">
+                {% if data.student.foto_url %}
+                    <img src="{{ data.student.foto_url }}"
+                         alt="Foto"
+                         class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg">
+                {% else %}
+                    <img src="https://ui-avatars.com/api/?name={{ data.student.nama_lengkap|urlencode }}&background=306998&color=fff&size=80"
+                         alt="Avatar"
+                         class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg">
+                {% endif %}
+                <div>
+                    <h1 class="text-2xl font-bold text-django">{{ data.student.nama_lengkap }}</h1>
+                    <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
+                        <i class="fa-solid fa-id-card text-pythonB"></i>
+                        <span class="font-mono">{{ data.student.nisn }}</span>
+                    </p>
+                </div>
+            </div>
+            <a href="{% url 'core:timeline_pdf' data.student.id %}"
+               class="px-4 py-2 text-sm font-semibold text-white bg-excel rounded-lg hover:bg-opacity-90 shadow-sm transition-all flex items-center gap-2 self-start">
+                <i class="fa-solid fa-download"></i> Unduh PDF
+            </a>
+        </div>
+        <!-- Section 2: Informasi Siswa -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-pythonB/10 flex items-center justify-center text-pythonB">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-gray-500">Main Kelas</span>
+                    <p class="font-semibold text-django">{{ data.student.mainkelas }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-excel/10 flex items-center justify-center text-excel">
+                    <i class="fa-solid fa-door-open"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-gray-500">Sub Kelas</span>
+                    <p class="font-semibold text-django">{{ data.student.subkelas }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-500">
+                    <i class="fa-solid fa-venus-mars"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-gray-500">Gender</span>
+                    <p class="font-semibold text-django">{{ data.student.gender }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-django/10 flex items-center justify-center text-django">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-gray-500">NISN</span>
+                    <p class="font-semibold font-mono text-django">{{ data.student.nisn }}</p>
+                </div>
+            </div>
+        </div>
+        <!-- Section 3: Timeline & Detail Nilai -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div class="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                <h2 class="text-sm font-bold text-django mb-4 uppercase tracking-wider">Riwayat Akademik</h2>
+                <div id="timeline-list" class="space-y-2"></div>
+            </div>
+            <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div id="detail-content"></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block extra_js %}
+    <script id="timeline-data" type="application/json">{{ data_json|safe }}</script>
+    <script>window.timelineData = JSON.parse(document.getElementById('timeline-data').textContent);</script>
+    <script src="{% static 'core/timeline.js' %}"></script>
+{% endblock %}

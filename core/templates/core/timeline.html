@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Timeline Siswa | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% include "core/timeline/hero.html" %}
+    {% include "core/timeline/control.html" %}
+    {% include "core/timeline/table.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script id="students-data" type="application/json">{{ students_json|safe }}</script>
+    <script src="{% static 'core/timeline.js' %}"></script>
+{% endblock %}

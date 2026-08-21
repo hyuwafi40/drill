@@ -1,0 +1,125 @@
+.fade-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+.delay-400 {
+    transition-delay: 400ms;
+}
+
+.grad-python-blue {
+    background: linear-gradient(135deg, #306998, #1D6F42);
+}
+
+.grad-excel-green {
+    background: linear-gradient(135deg, #1D6F42, #10B981);
+}
+
+.grad-django-green {
+    background: linear-gradient(135deg, #0C4B33, #1D6F42);
+}
+
+.grad-cta {
+    background: linear-gradient(135deg, #FFD43B, #FF8C00);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.btn-custom:hover {
+    box-shadow: 0 10px 15px -3px rgba(255, 140, 0, 0.3), 0 4px 6px -2px rgba(255, 140, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-2px);
+}
+
+/* Article Typography */
+.article-content p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    color: #374151;
+}
+
+.article-content h2 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    color: #0C4B33;
+}
+
+.article-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.article-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #374151;
+}
+
+.article-content li {
+    margin-bottom: 0.5rem;
+}
+
+.article-content blockquote {
+    border-left: 4px solid #1D6F42;
+    background-color: #f3f4f6;
+    padding: 1rem 1.5rem;
+    font-style: italic;
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.article-content pre {
+    background-color: #111827;
+    color: #e5e7eb;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid #374151;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.article-content code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.875em;
+}
+
+.keyword-python {
+    color: #FFD43B;
+    font-weight: bold;
+}
+
+.string-python {
+    color: #10B981;
+}
+
+.func-python {
+    color: #60A5FA;
+}

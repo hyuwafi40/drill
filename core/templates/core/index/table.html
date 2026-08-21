@@ -1,0 +1,40 @@
+<section class="mb-8 overlap-item animate-slide-up delay-500">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="border-b border-gray-100 px-6 py-4">
+            <h2 class="text-lg font-bold text-django">Top 5 Siswa</h2>
+        </div>
+        <div class="p-6">
+            {% if top_students %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-y border-gray-100">
+                            <tr>
+                                <th class="px-6 py-4 font-semibold">Peringkat</th>
+                                <th class="px-6 py-4 font-semibold">Siswa</th>
+                                <th class="px-6 py-4 font-semibold">Kelas</th>
+                                <th class="px-6 py-4 font-semibold">Mapel</th>
+                                <th class="px-6 py-4 font-semibold">Nilai Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            {% for raport in top_students %}
+                                <tr class="hover:bg-gray-50/50 transition-colors">
+                                    <td class="px-6 py-4 font-bold text-django">{{ forloop.counter }}</td>
+                                    <td class="px-6 py-4">{{ raport.student.nama_lengkap }}</td>
+                                    <td class="px-6 py-4">{{ raport.student.mainkelas }}</td>
+                                    <td class="px-6 py-4">{{ raport.mapel.nama }}</td>
+                                    <td class="px-6 py-4 font-bold text-django">{{ raport.score }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-8 text-gray-500">
+                    <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                    <p class="text-sm font-medium">Belum ada data raport untuk tahun ajaran aktif.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

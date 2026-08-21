@@ -1,0 +1,22 @@
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 animate-slide-up delay-200">
+    <a href="{% url 'core:pengetahuan' %}"
+       class="bg-pythonB/10 hover:bg-pythonB/20 rounded-2xl p-4 text-center transition-colors">
+        <i class="fa-solid fa-brain text-3xl text-pythonB mb-2 block"></i>
+        <span class="text-sm font-semibold text-django">Pengetahuan</span>
+    </a>
+    <a href="{% url 'core:keterampilan' %}"
+       class="bg-excel/10 hover:bg-excel/20 rounded-2xl p-4 text-center transition-colors">
+        <i class="fa-solid fa-hands text-3xl text-excel mb-2 block"></i>
+        <span class="text-sm font-semibold text-django">Keterampilan</span>
+    </a>
+    <a href="{% url 'core:midtest' %}"
+       class="bg-yellow-50 hover:bg-yellow-100 rounded-2xl p-4 text-center transition-colors">
+        <i class="fa-solid fa-file-pen text-3xl text-yellow-600 mb-2 block"></i>
+        <span class="text-sm font-semibold text-django">Midtest</span>
+    </a>
+    <a href="{% url 'core:finaltest' %}"
+       class="bg-red-50 hover:bg-red-100 rounded-2xl p-4 text-center transition-colors">
+        <i class="fa-solid fa-file-circle-check text-3xl text-red-500 mb-2 block"></i>
+        <span class="text-sm font-semibold text-django">Finaltest</span>
+    </a>
+</div>

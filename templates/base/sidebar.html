@@ -1,0 +1,84 @@
+<aside id="sidebar"
+       class="fixed inset-y-0 left-0 z-40 w-64 bg-django text-white/90 transform -translate-x-full lg:translate-x-0 lg:static lg:h-screen flex flex-col transition-transform duration-500 ease-in-out shadow-2xl lg:shadow-none">
+    <div class="h-16 flex items-center px-6 border-b border-white/10 bg-black/10">
+        <i class="fa-solid fa-school text-pythonY text-2xl mr-3"></i>
+        <span class="font-bold text-sm tracking-wide text-white">{{ config.nama_aplikasi|default:"SmartSchool" }}</span>
+        <button id="sidebar-close"
+                class="ml-auto lg:hidden text-white/70 hover:text-white">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto scrollbar-hide py-4 px-3 space-y-1">
+        <p class="px-3 text-xs font-semibold text-white/40 uppercase tracking-wider mb-2">Home</p>
+        <a href="{% url 'core:index' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:index' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-chart-pie w-6 text-center text-pythonY group-hover:scale-110 transition-transform"></i>
+            <span class="ml-2 text-sm">Dashboard</span>
+        </a>
+        <p class="px-3 text-xs font-semibold text-white/40 uppercase tracking-wider mb-2 mt-6">Database</p>
+        <a href="{% url 'core:year' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:year' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-calendar-alt w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Tahun Ajaran</span>
+        </a>
+        <a href="{% url 'core:mapel' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:mapel' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-book w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Mata Pelajaran</span>
+        </a>
+        <a href="{% url 'core:student' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:student' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-user-graduate w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Siswa</span>
+        </a>
+        <p class="px-3 text-xs font-semibold text-white/40 uppercase tracking-wider mb-2 mt-6">Assessment</p>
+        <a href="{% url 'core:pengetahuan' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:pengetahuan' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-brain w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Pengetahuan</span>
+        </a>
+        <a href="{% url 'core:keterampilan' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:keterampilan' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-hands w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Keterampilan</span>
+        </a>
+        <a href="{% url 'core:midtest' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:midtest' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-file-pen w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Middle Test</span>
+        </a>
+        <a href="{% url 'core:finaltest' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:finaltest' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-file-circle-check w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Final Test</span>
+        </a>
+        <p class="px-3 text-xs font-semibold text-white/40 uppercase tracking-wider mb-2 mt-6">Interpretations</p>
+        <a href="{% url 'core:report' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:report' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-file-invoice w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Report</span>
+        </a>
+        <a href="{% url 'core:timeline' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:timeline' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-timeline w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Timeline</span>
+        </a>
+        <p class="px-3 text-xs font-semibold text-white/40 uppercase tracking-wider mb-2 mt-6">Settings</p>
+        <a href="{% url 'core:set' %}"
+           class="flex items-center px-3 py-2.5 rounded-lg transition-all group {% if request.resolver_match.view_name == 'core:set' %}bg-white/10 text-white font-medium{% else %}hover:bg-white/5{% endif %}">
+            <i class="fa-solid fa-rotate w-6 text-center text-gray-400 group-hover:text-white transition-colors"></i>
+            <span class="ml-2 text-sm">Management Data</span>
+        </a>
+    </nav>
+    <div class="p-4 border-t border-white/10 bg-black/20">
+        <div class="flex items-center gap-3">
+            <img src="https://ui-avatars.com/api/?name={{ request.user.get_full_name|default:request.user.username|urlencode }}&background=306998&color=fff&size=40"
+                 alt="User"
+                 class="w-10 h-10 rounded-full border-2 border-pythonB">
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-white truncate">{{ request.user.get_full_name|default:request.user.username }}</p>
+                <p class="text-xs text-white/50 truncate">{{ request.user.email }}</p>
+            </div>
+        </div>
+    </div>
+</aside>

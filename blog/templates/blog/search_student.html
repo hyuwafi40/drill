@@ -1,0 +1,57 @@
+{% extends "blog.html" %}
+{% load static %}
+{% block title %}Cari Siswa - {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    <div class="container mx-auto px-4 py-16 max-w-4xl">
+        <div class="text-center mb-10 fade-element">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-django-green mb-4">Cari Data Siswa</h1>
+            <p class="text-gray-600 max-w-xl mx-auto">Masukkan NISN atau nama siswa untuk melihat riwayat akademik dan mengunduh rapor.</p>
+        </div>
+        <form method="get"
+              action="{% url 'blog:search_student' %}"
+              class="max-w-2xl mx-auto mb-10 fade-element delay-100">
+            <div class="relative">
+                <input type="text"
+                       name="q"
+                       value="{{ query }}"
+                       placeholder="Cari NISN atau nama..."
+                       minlength="2"
+                       class="w-full py-4 pl-6 pr-16 rounded-full text-lg shadow-md border-2 border-transparent focus:outline-none focus:border-python-blue focus:shadow-glow-python transition-all">
+                <button type="submit"
+                        class="absolute right-2 top-2 bottom-2 w-12 bg-python-blue text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </div>
+        </form>
+        {% if results %}
+            <div class="max-w-2xl mx-auto space-y-4 fade-element delay-200">
+                {% for student in results %}
+                    <a href="{% url 'blog:student_detail' student.id %}"
+                       class="block bg-white rounded-xl shadow-md hover:shadow-custom-lg transition-all p-5 flex items-center gap-5 border-l-4 border-django-green group">
+                        {% if student.foto_url %}
+                            <img src="{{ student.foto_url }}"
+                                 alt="Foto"
+                                 class="w-14 h-14 rounded-full object-cover border-2 border-pythonB">
+                        {% else %}
+                            <div class="w-14 h-14 rounded-full bg-pythonB/10 text-pythonB flex items-center justify-center font-bold text-xl">
+                                {{ student.nama_lengkap|slice:":1"|upper }}
+                            </div>
+                        {% endif %}
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg group-hover:text-django-green transition">{{ student.nama_lengkap }}</h3>
+                            <p class="text-sm text-gray-500">{{ student.nisn }} &middot; {{ student.mainkelas }}/{{ student.subkelas }}</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-gray-400 group-hover:text-django-green transition"></i>
+                    </a>
+                {% endfor %}
+            </div>
+        {% elif query %}
+            <div class="text-center py-10 fade-element delay-200">
+                <div class="text-4xl text-gray-300 mb-4">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <p class="text-gray-500 text-lg">Tidak ada siswa ditemukan untuk "{{ query }}".</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% load static %}
+<header class="bg-django-green text-white sticky top-0 z-50 shadow-lg border-b border-green-900">
+   <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="{% url 'blog:index' %}"
+         class="text-2xl font-bold flex items-center gap-3">
+         <img src="{% static 'blog/logo.png' %}"
+              alt="Logo"
+              class="w-8 h-8 object-contain">
+         {{ config.nama_aplikasi|default:"SmartSchool" }}
+      </a>
+      <ul class="hidden md:flex space-x-8 font-medium items-center text-sm lg:text-base">
+         <li>
+            <a href="{% url 'blog:index' %}#hero"
+               class="hover:text-python-yellow transition">Beranda</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:program' %}"
+               class="hover:text-python-yellow transition">Program</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:pengetahuan' %}"
+               class="hover:text-python-yellow transition">Pengetahuan</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:keterampilan' %}"
+               class="hover:text-python-yellow transition">Keterampilan</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:midtest' %}"
+               class="hover:text-python-yellow transition">Midtest</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:finaltest' %}"
+               class="hover:text-python-yellow transition">Finaltest</a>
+         </li>
+         <li>
+            <a href="{% url 'blog:search_student' %}"
+               class="hover:text-python-yellow transition">Cari Siswa</a>
+         </li>
+         <li>
+            <a href="{% url 'login' %}"
+               class="btn-custom grad-python-blue px-6 py-2.5 rounded-full hover:shadow-glow-python transition duration-300 flex items-center gap-2">
+               <i class="fa-solid fa-sign-in-alt text-xs"></i> Masuk
+            </a>
+         </li>
+      </ul>
+      <button id="mobile-menu-btn"
+              class="md:hidden text-2xl focus:outline-none p-2 rounded hover:bg-green-900 transition">
+         <i class="fa-solid fa-bars"></i>
+      </button>
+   </nav>
+   <div id="mobile-menu"
+        class="hidden md:hidden grad-excel-green flex flex-col space-y-3 px-6 py-6 shadow-inner border-t border-green-700">
+      <a href="{% url 'blog:index' %}#hero"
+         class="block hover:text-python-yellow">Beranda</a>
+      <a href="{% url 'blog:program' %}"
+         class="block hover:text-python-yellow">Program</a>
+      <a href="{% url 'blog:pengetahuan' %}"
+         class="block hover:text-python-yellow">Pengetahuan</a>
+      <a href="{% url 'blog:keterampilan' %}"
+         class="block hover:text-python-yellow">Keterampilan</a>
+      <a href="{% url 'blog:midtest' %}"
+         class="block hover:text-python-yellow">Midtest</a>
+      <a href="{% url 'blog:finaltest' %}"
+         class="block hover:text-python-yellow">Finaltest</a>
+      <a href="{% url 'blog:search_student' %}"
+         class="block hover:text-python-yellow">Cari Siswa</a>
+      <a href="{% url 'login' %}"
+         class="block grad-cta text-django-green px-4 py-2.5 rounded-lg text-center font-bold btn-custom mt-2">Masuk</a>
+   </div>
+</header>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Keterampilan | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% if is_empty %}
+        {% include "core/fallback.html" %}
+    {% else %}
+        {% include "core/keterampilan/hero.html" %}
+        {% include "core/keterampilan/summary.html" %}
+        {% include "core/keterampilan/control.html" %}
+        {% include "core/keterampilan/table.html" %}
+    {% endif %}
+{% endblock %}
+{% block modal %}
+    {% include "core/keterampilan/description.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script id="keterampilan-data" type="application/json">{{ data_json|safe }}</script>
+    <script id="deskripsi-data" type="application/json">{{ deskripsi_json|safe }}</script>
+    <script>window.mapelId = "{{ mapel_terpilih.id }}";</script>
+    <script src="{% static 'core/keterampilan.js' %}"></script>
+{% endblock %}

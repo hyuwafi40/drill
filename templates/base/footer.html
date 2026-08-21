@@ -1,0 +1,18 @@
+<footer class="bg-white border-t border-gray-200 py-4 px-6 text-center lg:text-left flex flex-col sm:flex-row justify-between items-center gap-2 z-20">
+    <p class="text-xs text-gray-500">
+        &copy; {% now "Y" %} {{ config.nama_aplikasi|default:"SmartSchool" }}. All rights reserved.
+        {% if config.nama_developer %}| Developed by {{ config.nama_developer }}{% endif %}
+    </p>
+    <div class="flex gap-4 text-xs font-medium">
+        {% if config.instagram_developer %}
+            <a href="{{ config.instagram_developer }}"
+               target="_blank"
+               class="text-gray-500 hover:text-pythonB transition-colors"><i class="fa-brands fa-instagram mr-1"></i> Instagram</a>
+        {% endif %}
+        {% if config.youtube_developer %}
+            <a href="{{ config.youtube_developer }}"
+               target="_blank"
+               class="text-gray-500 hover:text-pythonB transition-colors"><i class="fa-brands fa-youtube mr-1"></i> YouTube</a>
+        {% endif %}
+    </div>
+</footer>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Siswa | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% include "core/student/hero.html" %}
+    {% include "core/student/control.html" %}
+    {% include "core/student/table.html" %}
+{% endblock %}
+{% block modal %}
+    {% include "core/student/form.html" %}
+    {% include "core/student/delete.html" %}
+    {% include "core/student/import.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script>window.studentsData = {{ students_json|safe }};</script>
+    <script src="{% static 'core/student.js' %}"></script>
+{% endblock %}

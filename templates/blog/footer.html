@@ -1,0 +1,10 @@
+{% load solo_tags %}
+{% get_solo 'core.BaseConfig' as config %}
+<footer class="bg-gray-950 text-gray-300 py-16 px-4 mt-auto border-t-8 border-django-green">
+    <div class="container mx-auto text-center text-sm text-gray-500">
+        <p>&copy; {% now "Y" %} {{ config.nama_aplikasi|default:"SmartSchool" }}. Hak Cipta Dilindungi Undang-Undang.</p>
+        {% if config.nama_developer %}
+            <p class="mt-1">Dikembangkan oleh {{ config.nama_developer }}</p>
+        {% endif %}
+    </div>
+</footer>

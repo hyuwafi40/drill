@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% include "core/index/hero.html" %}
+    {% include "core/index/progress.html" %}
+    {% include "core/index/shortcut.html" %}
+    {% include "core/index/chart.html" %}
+    {% include "core/index/table.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const radarCtx = document.getElementById('radarChart');
+        if (radarCtx) {
+            const radarData = JSON.parse('{{ radar_json|escapejs }}');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: radarData.labels,
+                    datasets: [{
+                        label: 'Rata-rata',
+                        data: radarData.values,
+                        borderColor: '#306998',
+                        backgroundColor: 'rgba(48,105,152,0.2)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { r: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
+
+        const doughnutCtx = document.getElementById('doughnutChart');
+        if (doughnutCtx) {
+            const doughnutData = JSON.parse('{{ doughnut_json|escapejs }}');
+            new Chart(doughnutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: doughnutData.map(d => d.kategori),
+                    datasets: [{
+                        data: doughnutData.map(d => d.jumlah),
+                        backgroundColor: ['#C0392B', '#FFD43B', '#306998', '#107C41']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }
+                }
+            });
+        }
+
+        const stackedCtx = document.getElementById('stackedChart');
+        if (stackedCtx) {
+            const stackedData = JSON.parse('{{ stacked_json|escapejs }}');
+            new Chart(stackedCtx, {
+                type: 'bar',
+                data: {
+                    labels: stackedData.map(d => d.kelas),
+                    datasets: [
+                        { label: 'Pengetahuan', data: stackedData.map(d => d.pengetahuan), backgroundColor: '#306998' },
+                        { label: 'Keterampilan', data: stackedData.map(d => d.keterampilan), backgroundColor: '#107C41' },
+                        { label: 'Midtest', data: stackedData.map(d => d.midtest), backgroundColor: '#FFD43B' },
+                        { label: 'Finaltest', data: stackedData.map(d => d.finaltest), backgroundColor: '#C0392B' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } },
+                    scales: { x: { stacked: true, ticks: { font: { size: 9 } } }, y: { stacked: true, max: 100, ticks: { font: { size: 9 } } } }
+                }
+            });
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Lihat Raport | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% include "core/report/hero.html" %}
+    {% include "core/report/control.html" %}
+    {% include "core/report/table.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script src="{% static 'core/report.js' %}"></script>
+{% endblock %}

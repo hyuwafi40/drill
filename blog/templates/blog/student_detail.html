@@ -1,0 +1,86 @@
+{% extends "blog.html" %}
+{% load static %}
+{% block title %}{{ data.student.nama_lengkap }} - Detail Siswa{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'blog/public.css' %}">
+{% endblock %}
+{% block content %}
+    <div class="container mx-auto px-4 py-12 max-w-6xl fade-element">
+        <!-- Hero Section -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-12 bg-white rounded-2xl shadow-md border border-gray-100 p-8">
+            <div class="flex-shrink-0">
+                {% if data.student.foto_url %}
+                    <img src="{{ data.student.foto_url }}"
+                         alt="Foto"
+                         class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover border-4 border-white shadow-xl">
+                {% else %}
+                    <div class="w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-pythonB/10 text-pythonB flex items-center justify-center font-bold text-4xl border-4 border-white shadow-xl">
+                        {{ data.student.nama_lengkap|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="flex-1 text-center md:text-left">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-django-green mb-2">{{ data.student.nama_lengkap }}</h1>
+                <p class="text-lg text-gray-500 mb-4">{{ data.student.nisn }} &middot; {{ data.student.mainkelas }}/{{ data.student.subkelas }} &middot; {{ data.student.gender }}</p>
+                <a href="{% url 'blog:student_pdf' data.student.id %}"
+                   class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white grad-django-green rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">
+                    <i class="fa-solid fa-file-pdf text-lg"></i> Unduh Rapor PDF
+                </a>
+            </div>
+        </div>
+        <!-- Info Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-pythonB/10 flex items-center justify-center text-pythonB">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">NISN</p>
+                    <p class="font-semibold text-django-green">{{ data.student.nisn }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-excel/10 flex items-center justify-center text-excel">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">Kelas</p>
+                    <p class="font-semibold text-django-green">{{ data.student.mainkelas }} / {{ data.student.subkelas }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-500">
+                    <i class="fa-solid fa-venus-mars"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">Gender</p>
+                    <p class="font-semibold text-django-green">{{ data.student.gender }}</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-django/10 flex items-center justify-center text-django">
+                    <i class="fa-solid fa-calendar-alt"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500">Tahun Ajaran</p>
+                    <p class="font-semibold text-django-green">{{ data.timeline|length }} data</p>
+                </div>
+            </div>
+        </div>
+        <!-- Timeline Dua Kolom -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div class="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                <h2 class="text-sm font-bold text-django mb-4 uppercase tracking-wider">Riwayat Akademik</h2>
+                <div id="timeline-list" class="space-y-2"></div>
+            </div>
+            <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div id="detail-content"></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block extra_js %}
+    <script id="timeline-data" type="application/json">{{ data_json|safe }}</script>
+    <script>window.timelineData = JSON.parse(document.getElementById('timeline-data').textContent);</script>
+    <script src="{% static 'blog/public.js' %}"></script>
+{% endblock %}

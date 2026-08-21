@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mata Pelajaran | {{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}
+{% block content %}
+    {% include "core/mapel/hero.html" %}
+    {% include "core/mapel/control.html" %}
+    {% include "core/mapel/table.html" %}
+{% endblock %}
+{% block modal %}
+    {% include "core/mapel/form.html" %}
+    {% include "core/mapel/delete.html" %}
+{% endblock %}
+{% block extra_js %}
+    <script>window.mapelData = {{ mapel_json|safe }};</script>
+    <script src="{% static 'core/mapel.js' %}"></script>
+{% endblock %}

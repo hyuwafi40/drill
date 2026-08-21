@@ -1,0 +1,34 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-6 animate-slide-up delay-300">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="flex flex-col h-80">
+            <h2 class="text-sm font-bold text-django mb-2 text-center">Profil Capaian Kompetensi</h2>
+            <div class="flex-1 flex items-center justify-center min-h-0">
+                {% if has_radar %}
+                    <canvas id="radarChart"></canvas>
+                {% else %}
+                    <p class="text-xs text-gray-500">Belum ada data raport.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="flex flex-col h-80">
+            <h2 class="text-sm font-bold text-django mb-2 text-center">Distribusi Nilai Akhir</h2>
+            <div class="flex-1 flex items-center justify-center min-h-0">
+                {% if has_doughnut %}
+                    <canvas id="doughnutChart"></canvas>
+                {% else %}
+                    <p class="text-xs text-gray-500">Belum ada data raport.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="flex flex-col h-80">
+            <h2 class="text-sm font-bold text-django mb-2 text-center">Progres per Kelas</h2>
+            <div class="flex-1 flex items-center justify-center min-h-0">
+                {% if has_stacked %}
+                    <canvas id="stackedChart"></canvas>
+                {% else %}
+                    <p class="text-xs text-gray-500">Belum ada data raport.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

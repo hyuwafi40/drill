@@ -1,0 +1,94 @@
+{% load static %}
+{% load solo_tags %}
+{% get_solo 'core.BaseConfig' as config %}
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}{{ config.nama_aplikasi|default:"SmartSchool" }}{% endblock %}</title>
+        <link rel="shortcut icon"
+              href="{% static 'favicon/icon.ico' %}"
+              type="image/x-icon">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap"
+              rel="stylesheet">
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        django: '#092E20',
+                        pythonB: '#306998',
+                        pythonY: '#FFD43B',
+                        excel: '#107C41',
+                        surface: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Assistant', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-down': 'slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'toast-in': 'toastIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'toast-out': 'toastOut 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        toastIn: {
+                            '0%': { transform: 'translate(-50%, -150%)', opacity: '0' },
+                            '100%': { transform: 'translate(-50%, 0)', opacity: '1' }
+                        },
+                        toastOut: {
+                            '0%': { transform: 'translate(-50%, 0)', opacity: '1' },
+                            '100%': { transform: 'translate(-50%, -150%)', opacity: '0' }
+                        }
+                    }
+                }
+            }
+        }
+        </script>
+        <link rel="stylesheet" href="{% static 'base/base.css' %}">
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body class="bg-surface text-gray-800 font-sans antialiased overflow-hidden flex h-screen selection:bg-pythonY selection:text-django">
+        <div id="sidebar-overlay"
+             class="fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300 lg:hidden"></div>
+        {% include 'base/sidebar.html' %}
+        <div class="flex-1 flex flex-col w-full min-w-0 bg-surface">
+            {% include 'base/navbar.html' %}
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-surface p-4 lg:p-8 scroll-smooth">
+                {% block heading %}{% endblock %}
+                {% block content %}{% endblock %}
+                {% block modal %}{% endblock %}
+            </main>
+            {% include 'base/footer.html' %}
+        </div>
+        {% include 'base/toast.html' %}
+        <script>
+        window.djangoMessages = [
+            {% for message in messages %}
+                { "text": "{{ message|escapejs }}", "tag": "{{ message.tags }}" }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+        </script>
+        <script src="{% static 'base/base.js' %}"></script>
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>
