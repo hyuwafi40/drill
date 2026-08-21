@@ -4,9 +4,8 @@ from django.contrib import admin
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
-from django.urls import include, path, re_path
+from django.urls import include, path
 from django.views import View
-from django.views.static import serve
 
 
 class LoginView(View):
@@ -48,11 +47,7 @@ urlpatterns = [
     path("login/", LoginView.as_view(), name="login"),
     path("out/", logout_view, name="logout"),
 ]
+
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-else:
-    urlpatterns += [
-        re_path(r"^static/(?P<path>.*)$", serve, {"document_root": settings.STATIC_ROOT}),
-        re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
-    ]
